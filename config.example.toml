@@ -1,0 +1,56 @@
+# cn-pulse 配置示例（复制到 %APPDATA%\cn-pulse\config.toml）
+# 这个文件里不允许出现 token 值；GitHub token 只从环境变量读。
+
+[general]
+days = 30
+timeout_s = 60
+report_dir = "reports"
+state_dir = "state"
+
+[sources.juejin]
+enabled = true
+base_url = "https://api.juejin.cn"
+pages = 3
+
+[sources.v2ex]
+enabled = true
+search_url = "https://www.sov2ex.com/api/search"
+replies_url = "https://www.v2ex.com/api/replies/show.json"
+enrich_top = 3
+
+[sources.bilibili]
+enabled = true
+base_url = "https://api.bilibili.com"
+search_pages = 2
+order = "totalrank"
+ranking_rid = 188
+
+[sources.github]
+enabled = true
+base_url = "https://api.github.com"
+per_page = 20
+token_env = "CN_PULSE_GITHUB_TOKEN"
+
+[sources.rss]
+enabled = true
+
+# 36氪 4 个 feed 从本机都返回 HTML（WAF/登录页）；默认 disabled，等有可用 RSS URL 再开。
+[[sources.rss.feeds]]
+name = "36kr"
+url = "https://36kr.com/feed-article"
+enabled = false
+
+[[sources.rss.feeds]]
+name = "infoq"
+url = "https://www.infoq.cn/feed"
+enabled = true
+
+[[sources.rss.feeds]]
+name = "sspai"
+url = "https://sspai.com/feed"
+enabled = true
+
+[[sources.rss.feeds]]
+name = "jiqizhixin"
+url = ""
+enabled = false
